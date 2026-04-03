@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SNIPER V6.4 INTELIGENTE</title>
+</head>
+<body>
+<h1>SNIPER V6.4 INTELIGENTE</h1>
+<p>Modo leitura ESPN ativado</p>
+<div id="out"></div>
+<script>
+async function load(){
+ const res=await fetch('/api/prematch');
+ const data=await res.json();
+
+ const jogos=data.games.map(g=>{
+   if(!g.oddHome && !g.posHome){
+     return {...g,score:70,status:"OBSERVAR (modo leitura ESPN)"}
+   }
+   return {...g,score:85,status:"ELITE"}
+ });
+
+ document.getElementById("out").innerHTML="<pre>"+JSON.stringify(jogos,null,2)+"</pre>";
+}
+load();
+</script>
+</body>
+</html>
